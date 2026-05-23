@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakshi Shashiraj</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F4F4F2;
+      --text: #1C1C1C;
+      --muted: #6A6A6A;
+      --border: #DDDDD8;
+      --accent: #8B2635;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16130F;
+        --text: #EDE8E1;
+        --muted: #888070;
+        --border: #2E2420;
+        --accent: #C4566A;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.15s;
+    }
+    a:hover { text-decoration-color: var(--muted); }
+
+    header { margin-bottom: 48px; }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    section { margin-bottom: 56px; }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    p { margin-bottom: 1rem; color: var(--text); }
+    p:last-child { margin-bottom: 0; }
+
+    /* Education */
+    .edu-block {
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .edu-title { font-weight: 500; font-size: 15px; margin-bottom: 2px; }
+    .edu-sub { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+
+    /* Experience & Leadership shared rows */
+    .row-list { list-style: none; }
+    .row-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 13px 0;
+      border-top: 1px solid var(--border);
+    }
+    .row-item:last-child { border-bottom: 1px solid var(--border); }
+
+    .row-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .row-content { flex: 1; min-width: 0; }
+
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .row-name { font-weight: 500; font-size: 15px; color: var(--text); }
+    .row-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .row-role { font-size: 13px; color: var(--muted); margin-top: 1px; }
+
+    .row-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      border-radius: 4px;
+      padding: 2px 7px;
+    }
+
+    /* Certifications */
+    .cert-list { list-style: none; }
+    .cert-list li {
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cert-list li:last-child { border-bottom: 1px solid var(--border); }
+    .cert-name { flex: 1; color: var(--text); }
+    .cert-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      border-radius: 4px;
+      padding: 3px 8px;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .cert-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Projects */
+    .project-list { list-style: none; }
+    .project-item {
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+    .project-item:last-child { border-bottom: 1px solid var(--border); }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .project-name { font-weight: 500; font-size: 15px; }
+    .project-stack { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); }
+    .project-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+
+    /* Hobbies */
+    .hobbies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 480px) { .hobbies-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .hobby-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s, transform 0.2s;
+      cursor: default;
+      user-select: none;
+    }
+    .hobby-card:hover { border-color: var(--muted); transform: translateY(-3px); }
+
+    .hobby-emoji { font-size: 24px; line-height: 1; margin-bottom: 4px; }
+    .hobby-label { font-size: 13px; font-weight: 500; color: var(--text); }
+    .hobby-sub { font-size: 11px; color: var(--muted); line-height: 1.45; }
+
+    /* Footer */
+    footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    body > * { animation: fadeUp 0.5s ease both; }
+    header { animation-delay: 0s; }
+    section:nth-of-type(1) { animation-delay: 0.06s; }
+    section:nth-of-type(2) { animation-delay: 0.12s; }
+    section:nth-of-type(3) { animation-delay: 0.18s; }
+    section:nth-of-type(4) { animation-delay: 0.24s; }
+    section:nth-of-type(5) { animation-delay: 0.30s; }
+    section:nth-of-type(6) { animation-delay: 0.36s; }
+    section:nth-of-type(7) { animation-delay: 0.42s; }
+    section:nth-of-type(8) { animation-delay: 0.48s; }
+    footer { animation-delay: 0.54s; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Sakshi Shashiraj.</h1>
+    <nav class="nav-links">
+      <a href="https://linkedin.com/in/sakshi-shashiraj" target="_blank">LI</a>
+      <a href="mailto:sakshi.shashiraj@gmail.com">MAIL</a>
+      <a href="tel:6149732353">CALL</a>
+    </nav>
+  </header>
+
+  <!-- Bio -->
+  <section id="about">
+    <p>Software engineer by day, curious human always. I build things at Citi, cheer loudly at hackathons, and occasionally wonder if I can automate that too.</p>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="section-label">Education</div>
+    <div class="edu-block">
+      <div class="edu-title">The Ohio State University</div>
+      <div class="edu-sub">B.S. Computer Science & Engineering · Aug 2021 – May 2025</div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="section-label">Experience</div>
+    <ul class="row-list">
+
+      <li class="row-item">
+        <div class="row-icon">C</div>
+        <div class="row-content">
+          <div class="row-header">
+            <span class="row-name">Citi</span>
+            <span class="row-date">Jul 2025 – Present</span>
+          </div>
+          <div class="row-role">Software Engineer · NY Metro</div>
+          <span class="row-tag">Securities lending infra</span>
+        </div>
+      </li>
+
+      <li class="row-item">
+        <div class="row-icon">C</div>
+        <div class="row-content">
+          <div class="row-header">
+            <span class="row-name">Citi</span>
+            <span class="row-date">Jun – Aug 2024</span>
+          </div>
+          <div class="row-role">Software Engineer Intern · NY Metro</div>
+          <span class="row-tag">Code quality tooling</span>
+        </div>
+      </li>
+
+      <li class="row-item">
+        <div class="row-icon">TS</div>
+        <div class="row-content">
+          <div class="row-header">
+            <span class="row-name">Techstars</span>
+            <span class="row-date"><!-- Add dates --></span>
+          </div>
+          <div class="row-role">VC Ops Analyst · <!-- Location --></div>
+          <span class="row-tag"><!-- 2–3 word summary --></span>
+        </div>
+      </li>
+
+      <li class="row-item">
+        <div class="row-icon">NW</div>
+        <div class="row-content">
+          <div class="row-header">
+            <span class="row-name">Nationwide Insurance</span>
+            <span class="row-date">May – Aug 2023</span>
+          </div>
+          <div class="row-role">Software Engineer Intern · Columbus, OH</div>
+          <span class="row-tag">Python automation</span>
+        </div>
+      </li>
+
+      <li class="row-item">
+        <div class="row-icon">ER</div>
+        <div class="row-content">
+          <div class="row-header">
+            <span class="row-name">ERPA</span>
+            <span class="row-date">Jul – Aug 2022</span>
+          </div>
+          <div class="row-role">AWS Intern · Dublin, OH</div>
+          <span class="row-tag">Cloud provisioning</span>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- Leadership -->
+  <section id="leadership">
+    <div class="section-label">Leadership</div>
+    <ul class="row-list">
+      <li class="row-item">
+        <div class="row-icon">OH</div>
+        <div class="row-content">
+          <div class="row-header">
+            <span class="row-name">OHI/O — Ohio State Hackathon</span>
+            <span class="row-date">Aug 2021 – May 2025</span>
+          </div>
+          <div class="row-role">Vice President · Columbus, OH</div>
+          <span class="row-tag">1,000+ students · $110K budget</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications">
+    <div class="section-label">Certifications</div>
+    <ul class="cert-list">
+      <li>
+        <span class="cert-name">AWS Certified Cloud Practitioner (CLF-02)</span>
+        <a class="cert-link" href="#" target="_blank">View ↗</a>
+      </li>
+      <li>
+        <span class="cert-name">Anthropic — Intro to Model Context Protocol</span>
+        <a class="cert-link" href="#" target="_blank">View ↗</a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="section-label">Projects</div>
+    <ul class="project-list">
+      <li class="project-item">
+        <div class="project-header">
+          <span class="project-name">Project Name</span>
+          <span class="project-stack">Python · AWS</span>
+        </div>
+        <p class="project-desc">One or two sentences about what this does and why you built it. Replace me!</p>
+      </li>
+      <li class="project-item">
+        <div class="project-header">
+          <span class="project-name">Project Name</span>
+          <span class="project-stack">Java · Spring Boot</span>
+        </div>
+        <p class="project-desc">One or two sentences about what this does and why you built it. Replace me!</p>
+      </li>
+      <li class="project-item">
+        <div class="project-header">
+          <span class="project-name">Project Name</span>
+          <span class="project-stack">React · Node</span>
+        </div>
+        <p class="project-desc">One or two sentences about what this does and why you built it. Replace me!</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Outside Work -->
+  <section id="outside">
+    <div class="section-label">Outside Work</div>
+    <div class="hobbies-grid">
+      <div class="hobby-card">
+        <div class="hobby-emoji">🎵</div>
+        <div class="hobby-label">Music</div>
+        <div class="hobby-sub">Fill this in with your taste</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">📚</div>
+        <div class="hobby-label">Reading</div>
+        <div class="hobby-sub">Fill this in with your taste</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">✈️</div>
+        <div class="hobby-label">Travel</div>
+        <div class="hobby-sub">Fill this in with your taste</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">🍳</div>
+        <div class="hobby-label">Cooking</div>
+        <div class="hobby-sub">Fill this in with your taste</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">🏃</div>
+        <div class="hobby-label">Running</div>
+        <div class="hobby-sub">Fill this in with your taste</div>
+      </div>
+      <div class="hobby-card">
+        <div class="hobby-emoji">💡</div>
+        <div class="hobby-label">Building</div>
+        <div class="hobby-sub">Fill this in with your taste</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Sakshi Shashiraj · New York</p>
+    <p><a href="mailto:sakshi.shashiraj@gmail.com">sakshi.shashiraj@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>

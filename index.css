@@ -1,0 +1,490 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #F4F4F2;
+  --text: #1C1C1C;
+  --muted: #6A6A6A;
+  --border: #DDDDD8;
+  --accent: #8B2635;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16130F;
+    --text: #EDE8E1;
+    --muted: #888070;
+    --border: #2E2420;
+    --accent: #C4566A;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+  padding: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+
+a:hover {
+  text-decoration-color: var(--muted);
+}
+
+/* Page Layout */
+
+.page-shell {
+  width: min(1120px, calc(100vw - 48px));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 36px 0;
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.left-panel,
+.right-panel {
+  min-width: 0;
+}
+
+/* Header */
+
+header {
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* Sections */
+
+section {
+  margin-bottom: 28px;
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+/* Education */
+
+.edu-block {
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.edu-title {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.edu-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* Experience + Leadership Rows */
+
+.row-list {
+  list-style: none;
+}
+
+.row-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.row-item:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.row-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #fff;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.row-icon img {
+  max-width: 72%;
+  max-height: 72%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.row-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-header,
+.role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.row-name {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.row-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.row-role {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.row-desc {
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.45;
+  margin: 4px 0 0;
+}
+
+.role-block {
+  margin-top: 8px;
+}
+
+.role-block + .role-block {
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+
+/* Outside Work Flip Cards */
+
+.hobbies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.flip-card {
+  height: 108px;
+  perspective: 1000px;
+  cursor: default;
+  outline: none;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card:focus .flip-card-inner,
+.flip-card:focus-within .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px;
+}
+
+.flip-card-front {
+  align-items: center;
+  text-align: center;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hobby-emoji {
+  font-size: 26px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.hobby-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.hobby-sub {
+  font-size: 11.5px;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+/* Footer */
+
+footer {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Animation */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-shell > * {
+  animation: fadeUp 0.5s ease both;
+}
+
+.left-panel {
+  animation-delay: 0s;
+}
+
+.right-panel {
+  animation-delay: 0.08s;
+}
+
+/* Laptop Tight Fit */
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .page-shell {
+    padding: 24px 0;
+    gap: 40px;
+  }
+
+  header {
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  section {
+    margin-bottom: 22px;
+  }
+
+  .section-label {
+    margin-bottom: 10px;
+  }
+
+  .row-item {
+    padding: 8px 0;
+  }
+
+  .row-desc {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .flip-card {
+    height: 96px;
+  }
+
+  footer {
+    margin-top: 22px;
+    padding-top: 12px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .page-shell {
+    width: auto;
+    min-height: auto;
+    display: block;
+    padding: 48px 24px 72px;
+  }
+
+  header {
+    margin-bottom: 36px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  section {
+    margin-bottom: 42px;
+  }
+
+  .row-item {
+    gap: 12px;
+    padding: 13px 0;
+  }
+
+  .row-header,
+  .role-header {
+    display: block;
+  }
+
+  .row-date {
+    display: block;
+    margin-top: 2px;
+  }
+
+  .row-desc {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .hobbies-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .flip-card {
+    height: 120px;
+  }
+
+  footer {
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-shell {
+    padding: 40px 20px 64px;
+  }
+
+  .hobbies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flip-card {
+    height: 110px;
+  }
+
+  .row-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: #fff;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.row-icon img {
+  max-width: 72%;
+  max-height: 72%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+}
