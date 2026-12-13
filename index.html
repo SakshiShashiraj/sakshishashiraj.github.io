@@ -17,91 +17,17 @@
 <body>
   <main class="page-shell">
 
-    <!-- Left Side -->
-    <aside class="left-panel">
+    <!-- Professional resume -->
+    <section class="left-panel">
       <header>
         <h1>Sakshi Shashiraj.</h1>
 
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Contact links">
           <a href="https://linkedin.com/in/sakshi-shashiraj" target="_blank">LI</a>
           <a href="mailto:sakshi.shashiraj@gmail.com">MAIL</a>
           <a href="tel:6149732353">CALL</a>
         </nav>
       </header>
-
-      <section id="education">
-        <div class="section-label">Education</div>
-
-        <div class="edu-block">
-          <div class="edu-title">The Ohio State University</div>
-          <div class="edu-sub">B.S. Computer Science &amp; Engineering · 2025</div>
-        </div>
-      </section>
-
-      <section id="outside">
-        <div class="section-label">Outside Work</div>
-
-        <div class="hobbies-grid">
-
-          <div class="flip-card" tabindex="0">
-            <div class="flip-card-inner">
-              <div class="flip-card-front">
-                <div class="hobby-emoji">🎵</div>
-              </div>
-
-              <div class="flip-card-back">
-                <div class="hobby-sub">Making playlists for very specific moods.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flip-card" tabindex="0">
-            <div class="flip-card-inner">
-              <div class="flip-card-front">
-                <div class="hobby-emoji">👩‍🍳</div>
-              </div>
-
-              <div class="flip-card-back">
-                <div class="hobby-sub">Experimenting with overnight oats recipes like it’s edible chemistry.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flip-card" tabindex="0">
-            <div class="flip-card-inner">
-              <div class="flip-card-front">
-                <div class="hobby-emoji">🎨</div>
-              </div>
-
-              <div class="flip-card-back">
-                <div class="hobby-sub">A beginner watercolor era, currently in progress.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flip-card" tabindex="0">
-            <div class="flip-card-inner">
-              <div class="flip-card-front">
-                <div class="hobby-emoji">🍱</div>
-              </div>
-
-              <div class="flip-card-back">
-                <div class="hobby-sub">Slowly working through an ever-growing NYC food list.</div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <footer>
-        <p>Sakshi Shashiraj · New York</p>
-        <p><a href="mailto:sakshi.shashiraj@gmail.com">sakshi.shashiraj@gmail.com</a></p>
-      </footer>
-    </aside>
-
-    <!-- Right Side -->
-    <section class="right-panel">
 
       <section id="experience">
         <div class="section-label">Experience</div>
@@ -118,7 +44,7 @@
                 <span class="row-name">Citi</span>
               </div>
 
-              <div class="role-block">
+              <div class="role-block role-current">
                 <div class="role-header">
                   <span class="row-role">Software Engineer · NY Metro</span>
                   <span class="row-date">Jul 2025 – Present</span>
@@ -199,6 +125,14 @@
         </ul>
       </section>
 
+      <section id="education">
+        <div class="section-label">Education</div>
+        <div class="edu-block">
+          <div class="edu-title">The Ohio State University</div>
+          <div class="edu-sub">B.S. Computer Science &amp; Engineering · 2025</div>
+        </div>
+      </section>
+
       <section id="leadership">
         <div class="section-label">Leadership</div>
 
@@ -225,6 +159,64 @@
       </section>
 
     </section>
+
+    <!-- Personal interests sidebar -->
+    <aside class="right-panel" id="outside">
+      <section class="interests-section">
+        <div class="section-label">Outside Work</div>
+
+        <div class="interest-list">
+          <details class="interest-item">
+            <summary>
+              <span class="interest-thumb" aria-hidden="true">🎵</span>
+              <span class="interest-copy">
+                <span class="interest-title">Music</span>
+                <span class="interest-preview">Playlists for very specific moods.</span>
+              </span>
+            </summary>
+            <p>Making playlists for very specific moods.</p>
+          </details>
+
+          <details class="interest-item">
+            <summary>
+              <span class="interest-thumb" aria-hidden="true">👩‍🍳</span>
+              <span class="interest-copy">
+                <span class="interest-title">Cooking</span>
+                <span class="interest-preview">Overnight oats experiments.</span>
+              </span>
+            </summary>
+            <p>Experimenting with overnight oats recipes like it’s edible chemistry.</p>
+          </details>
+
+          <details class="interest-item">
+            <summary>
+              <span class="interest-thumb" aria-hidden="true">🎨</span>
+              <span class="interest-copy">
+                <span class="interest-title">Art</span>
+                <span class="interest-preview">Watercolor, in progress.</span>
+              </span>
+            </summary>
+            <p>A beginner watercolor era, currently in progress.</p>
+          </details>
+
+          <details class="interest-item">
+            <summary>
+              <span class="interest-thumb" aria-hidden="true">🍱</span>
+              <span class="interest-copy">
+                <span class="interest-title">Food</span>
+                <span class="interest-preview">Working through NYC.</span>
+              </span>
+            </summary>
+            <p>Slowly working through an ever-growing NYC food list.</p>
+          </details>
+        </div>
+      </section>
+
+      <footer>
+        <p>Sakshi Shashiraj · New York</p>
+        <p><a href="mailto:sakshi.shashiraj@gmail.com">sakshi.shashiraj@gmail.com</a></p>
+      </footer>
+    </aside>
 
   </main>
 </body>
