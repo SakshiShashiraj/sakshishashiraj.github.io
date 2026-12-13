@@ -297,10 +297,16 @@ section {
   width: 100%;
   height: 118px;
   border-bottom: 1px solid var(--border);
-  display: grid;
-  place-items: center;
-  font-size: 38px;
+  display: block;
+  overflow: hidden;
   background: var(--bg);
+}
+
+.interest-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .interest-copy {
